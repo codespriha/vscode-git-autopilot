@@ -1,0 +1,99 @@
+{
+  "name": "vscode-git-autopilot",
+  "displayName": "Git AutoPilot",
+  "description": "Authenticate once with a git token, then auto-commit with a relevant message, push, raise a pull request, and ping Teams/Slack to review it.",
+  "version": "0.1.0",
+  "publisher": "codespriha",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/codespriha/vscode-git-autopilot.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "keywords": ["git", "commit", "push", "pull request", "autopilot", "teams", "slack"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "gitAutopilot.autopilot", "title": "Git AutoPilot: Commit, Push & Create PR" },
+      { "command": "gitAutopilot.sendReminder", "title": "Git AutoPilot: Send PR Review Reminder" },
+      { "command": "gitAutopilot.setToken", "title": "Git AutoPilot: Set Git Token" },
+      { "command": "gitAutopilot.clearToken", "title": "Git AutoPilot: Clear Git Token" }
+    ],
+    "keybindings": [
+      {
+        "command": "gitAutopilot.autopilot",
+        "key": "ctrl+shift+alt+a",
+        "mac": "cmd+shift+alt+a",
+        "when": "workbenchState == workspace"
+      }
+    ],
+    "configuration": {
+      "title": "Git AutoPilot",
+      "properties": {
+        "gitAutopilot.apiBaseUrl": {
+          "type": "string",
+          "default": "https://api.github.com",
+          "description": "GitHub REST API base URL (change for GitHub Enterprise)."
+        },
+        "gitAutopilot.teamsWebhook": {
+          "type": "string",
+          "default": "",
+          "description": "MS Teams incoming webhook URL for PR review reminders."
+        },
+        "gitAutopilot.slackWebhook": {
+          "type": "string",
+          "default": "",
+          "description": "Slack incoming webhook URL for PR review reminders."
+        },
+        "gitAutopilot.defaultBaseBranch": {
+          "type": "string",
+          "default": "main",
+          "description": "Fallback base branch when the repository default cannot be detected."
+        },
+        "gitAutopilot.mode": {
+          "type": "string",
+          "enum": ["guided", "automatic"],
+          "default": "guided",
+          "description": "guided = confirm each step; automatic = run the whole pipeline with no prompts."
+        },
+        "gitAutopilot.stageAll": {
+          "type": "boolean",
+          "default": true,
+          "description": "Stage all changes before committing."
+        },
+        "gitAutopilot.createBranchIfOnDefault": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically create a feature branch when the current branch is the default branch."
+        },
+        "gitAutopilot.reminderDefaultOn": {
+          "type": "boolean",
+          "default": true,
+          "description": "Send the Teams/Slack review reminder automatically in automatic mode."
+        },
+        "gitAutopilot.reminderMessage": {
+          "type": "string",
+          "default": "Please review my pull request: {prUrl}",
+          "description": "Reminder message template. {prUrl} is replaced with the PR URL."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -w -p ./",
+    "test": "tsx --test test/*.test.ts",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}
